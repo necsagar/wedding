@@ -1,7 +1,7 @@
 # Website
 
 The public website for the Nepal destination wedding business. Built with Next.js and TypeScript.
-The requirements are in the project's "Website and app requirements" document; this folder currently holds page 1, the home page.
+The requirements are in the project's "Website and app requirements" document; this folder currently holds the home page, the packages page and a page for each of the 15 packages.
 
 ## Run it
 
@@ -18,7 +18,11 @@ npm run preview:bundle # static copy in /preview that opens from any address
 | Path | What it holds |
 |---|---|
 | `src/content/site.ts` | Every word, price and photo slot on the home page. Change copy here, not in the layout. |
+| `src/content/packages.ts` | The five kinds of place and every package: price, itinerary, what is included, practical notes and questions. Add a package here and its page is made for you. |
 | `src/app/page.tsx` | The home page sections, in order. |
+| `src/app/packages/page.tsx` | The packages page: each kind of place with its packages. |
+| `src/app/packages/[slug]/page.tsx` | The page for one package. |
+| `scripts/make-preview.mjs` | Joins every page into one file for the shareable preview. |
 | `src/app/globals.css` | Design tokens (colours, type, spacing) and all styles. |
 | `src/components/Scene.tsx` | Our own mountain artwork, shown in a photo slot until a licensed photograph is added. |
 | `src/components/Photo.tsx` | Shows the photograph for a slot, or the artwork when there is none. |

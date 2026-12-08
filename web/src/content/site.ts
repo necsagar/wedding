@@ -140,14 +140,142 @@ export const photos = {
     scene: "valley",
     credit: { author: "Anil Bhatta", ...bySa("4.0"), source: commons + "Khaptad,_Khaptad_National_Park,_Nepal.jpg" },
   },
+  langtang: {
+    src: "/photos/langtang-kyanjin-gompa.jpg",
+    alt: "Kyanjin Gompa village on the valley floor below the snow peaks of Langtang, seen from Kyanjin Ri",
+    brief: "Kyanjin Gompa, Langtang",
+    scene: "valley",
+    focus: "45% 35%",
+    credit: { author: "Bcd4e6", ...bySa("4.0"), source: commons + "Kyanjin_Gompa_from_Kyanjin_Ri,_Langtang.jpg" },
+  },
+  dhorpatan: {
+    src: "/photos/dhorpatan-green-morning.jpg",
+    alt: "A stream crossing the green meadows of Dhorpatan at sunrise, with mist under the forest",
+    brief: "Morning in the Dhorpatan valley",
+    scene: "valley",
+    focus: "50% 60%",
+    credit: { author: "Chillionaire rohit", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: commons + "Green_morning_from_Dhorpatan.jpg" },
+  },
+  dhorpatanPeaks: {
+    src: "/photos/dhorpatan-peaks-sunset.jpg",
+    alt: "Snow peaks lit by the evening sun above the clouds, seen from Dhorpatan",
+    brief: "Snow peaks from Dhorpatan",
+    scene: "valley",
+    focus: "50% 35%",
+    credit: { author: "Nirojsedhai", ...bySa("4.0"), source: commons + "Annapurna_Mountain_Range_from_Dhorpatan_hunting_reserve.jpg" },
+  },
+  tharu: {
+    src: "/photos/sauraha-river-canoe.jpg",
+    alt: "A boatman poling a dugout canoe across the river at Sauraha, Chitwan",
+    brief: "Dugout canoe at Sauraha, Chitwan",
+    scene: "valley",
+    focus: "60% 55%",
+    credit: { author: "Rajivkilanashrestha", ...bySa("4.0"), source: commons + "Sauraha_boating.jpg" },
+  },
+  tharuMist: {
+    src: "/photos/sauraha-misty-morning.jpg",
+    alt: "A canoe in thick morning mist on the river at Sauraha",
+    brief: "Misty morning at Sauraha",
+    scene: "valley",
+    focus: "60% 60%",
+    credit: { author: "Myself Roman", ...bySa("4.0"), source: commons + "Misty_Morning_at_sauraha.jpg" },
+  },
+  tharuDawn: {
+    src: "/photos/sauraha-dawn.jpg",
+    alt: "The sun low over the river at Sauraha, its light reflected on the water",
+    brief: "Dawn at Sauraha",
+    scene: "valley",
+    focus: "50% 50%",
+    credit: { author: "Monika sharma 11", ...bySa("4.0"), source: commons + "Dawn_(Sauraha).jpg" },
+  },
+  pashupatinath: {
+    src: "/photos/pashupatinath-evening-aarti.jpg",
+    alt: "The evening lamp ceremony on the bank of the Bagmati at Pashupatinath, with crowds on the steps under the lights",
+    brief: "Evening aarti at Pashupatinath",
+    scene: "stupa",
+    focus: "55% 50%",
+    credit: { author: "Dipa Pandey", ...bySa("4.0"), source: commons + "Evening_Arati_at_Pashupatinath_Temple_(10).jpg" },
+  },
+  monastery: {
+    src: "/photos/namobuddha-monastery.jpg",
+    alt: "The golden roofs of Thrangu Tashi Yangtse Monastery at Namobuddha against a clear sky",
+    brief: "Thrangu Tashi Yangtse Monastery, Namobuddha",
+    scene: "stupa",
+    focus: "50% 40%",
+    credit: { author: "Bijay Chaurasia", ...bySa("4.0"), source: commons + "Thrangu_Tashi_Yangtse_Monastery-IMG_3008-Pano.jpg" },
+  },
+  monasteryKopan: {
+    src: "/photos/kopan-monastery.jpg",
+    alt: "The main hall of Kopan Monastery above a round brick courtyard and lawns",
+    brief: "Kopan Monastery, Kathmandu",
+    scene: "stupa",
+    focus: "50% 45%",
+    credit: { author: "Rajeev Bista", ...bySa("3.0"), source: commons + "Kopan_Gumba.JPG" },
+  },
+  kathmanduDurbar: {
+    src: "/photos/kathmandu-nasal-chowk.jpg",
+    alt: "Nasal Chowk, the main courtyard of the old royal palace at Kathmandu Durbar Square, with its tiered towers",
+    brief: "Nasal Chowk, Kathmandu Durbar Square",
+    scene: "courtyard",
+    focus: "35% 45%",
+    credit: { author: "Mahalaxmi silwal", ...bySa("3.0"), source: commons + "Nasalchwok_by_Mahalaxmi_silwal_16.JPG" },
+  },
+  kathmanduTaleju: {
+    src: "/photos/kathmandu-taleju-temple.jpg",
+    alt: "The tiered roofs of Taleju Temple at Kathmandu Durbar Square",
+    brief: "Taleju Temple, Kathmandu Durbar Square",
+    scene: "courtyard",
+    focus: "50% 40%",
+    credit: { author: "Aayusha Dangol", ...bySa("4.0"), source: commons + "Taleju_Bhawani_Temple_Kathmandu_Durbar_Square.jpg" },
+  },
+  bhaktapur: {
+    src: "/photos/bhaktapur-durbar-square.jpg",
+    alt: "Bhaktapur Durbar Square in late afternoon light, with its temples and the long brick palace",
+    brief: "Bhaktapur Durbar Square",
+    scene: "courtyard",
+    focus: "35% 45%",
+    credit: { author: "Nirajan pant", ...bySa("4.0"), source: commons + "A_glimpse_of_Bhaktapur_Durbar_Square.jpg" },
+  },
+  bhaktapurPalace: {
+    src: "/photos/bhaktapur-palace.jpg",
+    alt: "The palace front and temples of Bhaktapur Durbar Square under evening clouds",
+    brief: "Palace front, Bhaktapur Durbar Square",
+    scene: "courtyard",
+    focus: "50% 50%",
+    credit: { author: "Bijaya2043", ...bySa("4.0"), source: commons + "Bhaktapur_Dubar_Square-_MG_4026.jpg" },
+  },
+  dhulikhel: {
+    src: "/photos/dhulikhel-himalaya-view.jpg",
+    alt: "The Himalayan range along the horizon beyond green hills, seen from a balcony in Dhulikhel",
+    brief: "The Himalaya from Dhulikhel",
+    scene: "valley",
+    focus: "40% 100%",
+    credit: { author: "Saddam19", ...bySa("4.0"), source: commons + "Panoramic_view_of_the_Great_Himalayan_Range_1_from_Dhulikhel,_Nepal_in_2025.jpg" },
+  },
+  dhulikhelDawn: {
+    src: "/photos/dhulikhel-dawn.jpg",
+    alt: "Dawn colours over layered hills at Dhulikhel",
+    brief: "Dawn at Dhulikhel",
+    scene: "valley",
+    focus: "50% 50%",
+    credit: { author: "Prayashh1", ...bySa("4.0"), source: commons + "Dawn_at_Dhulikhel.jpg" },
+  },
+  nagarkot: {
+    src: "/photos/nagarkot-himalaya-ridge.jpg",
+    alt: "A grassy ridge with pines at Nagarkot, with the Langtang and Jugal Himal ranges behind",
+    brief: "Langtang and Jugal Himal from Nagarkot",
+    scene: "valley",
+    focus: "50% 45%",
+    credit: { author: "Carlosdfox", ...bySa("4.0"), source: commons + "Langtang_and_jugal_range_of_himalayas_seen_from_Nagarkot.jpg" },
+  },
 } satisfies Record<string, Photo>;
 
 export const nav = [
-  { label: "Places", href: "#places" },
-  { label: "Packages", href: "#packages" },
-  { label: "How it works", href: "#how" },
-  { label: "Why Nepal", href: "#why-nepal" },
-  { label: "Questions", href: "#questions" },
+  { label: "Places", href: "/#places" },
+  { label: "Packages", href: "/packages" },
+  { label: "How it works", href: "/#how" },
+  { label: "Why Nepal", href: "/#why-nepal" },
+  { label: "Questions", href: "/#questions" },
 ];
 
 export const hero = {
@@ -155,13 +283,13 @@ export const hero = {
   titleLead: "Marry in the",
   titleAccent: "Himalaya.",
   sub: "One price, one team, every guest looked after. From a sunrise vow at base camp to three days in a mountain village.",
-  primary: { label: "Browse packages", href: "#packages" },
-  secondary: { label: "See the four ways", href: "#places" },
+  primary: { label: "Browse packages", href: "/packages" },
+  secondary: { label: "See the five ways", href: "#places" },
 };
 
 export const search = {
-  where: ["Anywhere in Nepal", "At base camps", "Bed of mountains", "Religious destinations", "Cultural heritage sites"],
-  type: ["Any wedding", "Elopement for two", "Village wedding", "Heritage or lakeside wedding", "Indian wedding", "Vow ceremony"],
+  anywhere: "Anywhere in Nepal",
+  type: ["Any wedding", "Elopement for two", "Village wedding", "Blessing or vow ceremony", "Courtyard wedding", "Hilltop resort wedding"],
   month: ["Any month", "March", "April", "May", "September", "October", "November"],
   guests: ["Just us", "Up to 10", "10 to 40", "40 to 80", "80 or more"],
 };
@@ -174,10 +302,13 @@ export const placeBand = [
   "Namche",
   "Lumbini",
   "Patan",
-  "Lower Mustang",
+  "Dhorpatan",
   "Bhaktapur",
-  "Khaptad",
-  "Ilam",
+  "Chitwan",
+  "Pashupatinath",
+  "Nagarkot",
+  "Dhulikhel",
+  "Langtang",
 ];
 
 export const manifesto = {
@@ -191,120 +322,6 @@ export const pledges = [
   { title: "One team on the ground", body: "A named coordinator from your first call to your last day." },
   { title: "Every guest looked after", body: "Arrivals, rooms and transfers handled for all of them." },
   { title: "Fair to the hosts", body: "Each package states what the village receives." },
-];
-
-export type Story = {
-  id: string;
-  kicker: string;
-  title: string;
-  line: string;
-  story: string;
-  places: string[];
-  party: string;
-  photo: keyof typeof photos;
-  /** Side of the screen the words sit on, chosen so they do not cover the subject of the photograph. */
-  side: "left" | "right";
-};
-
-export const stories: Story[] = [
-  {
-    id: "base-camps",
-    kicker: "At base camps",
-    title: "The highest promise",
-    line: "Vows alone among the peaks at sunrise, back with your guests by breakfast.",
-    story:
-      "You leave Pokhara before dawn. Twenty minutes later the helicopter sets you down inside a ring of peaks, just as the first light reaches the summits. There is no aisle and no audience. There is a lama, a photographer, and the person you came here with.",
-    places: ["Annapurna Base Camp", "Everest view, Namche", "Langtang, Kyanjin Gompa", "Tilicho Lake"],
-    party: "For 2 to 10 people",
-    photo: "basecamp",
-    side: "left",
-  },
-  {
-    id: "bed-of-mountains",
-    kicker: "Bed of mountains",
-    title: "A village marries you",
-    line: "The whole wedding party lives in a mountain village for two or three days.",
-    story:
-      "The road ends, and the last part you walk. Stone houses, slate roofs, and a line of snow peaks above them. Your guests sleep in family homes, not hotel rooms. On the wedding morning the mountain is in every window and the drums start in the courtyard.",
-    places: ["Ghandruk", "Barpak and Laprak", "Lower Mustang", "Ghalegaun", "Ilam tea hills"],
-    party: "For 20 to 80 guests",
-    photo: "village",
-    side: "right",
-  },
-  {
-    id: "religious",
-    kicker: "Religious destinations",
-    title: "Blessed where faith began",
-    line: "Quiet vows and a blessing at a place of pilgrimage.",
-    story:
-      "Some places have been listening to prayers for more than two thousand years. A monk chants a blessing a short walk from where the Buddha was born. A lama lights butter lamps for the two of you while the city wakes below the stupa. A few people you love, and a promise made quietly.",
-    places: ["Lumbini", "Janakpur", "Kathmandu's monasteries", "Muktinath"],
-    party: "For the couple and a few guests",
-    photo: "religious",
-    side: "right",
-  },
-  {
-    id: "heritage",
-    kicker: "Cultural heritage sites",
-    title: "Vows in a royal courtyard",
-    line: "A few minutes inside living history, then a Newar feast.",
-    story:
-      "Late in the afternoon, when the brick turns gold, you step into a courtyard of carved wood and stone that has stood for centuries. Musicians play. You say your vows under windows that craftsmen carved by hand, then walk out through the square as a married couple.",
-    places: ["Patan", "Bhaktapur", "Kathmandu Durbar Square", "Bandipur"],
-    party: "For the couple and a few guests",
-    photo: "heritage",
-    side: "left",
-  },
-];
-
-export type Package = {
-  no: string;
-  name: string;
-  place: string;
-  guests: string;
-  months: string;
-  price: string;
-  priceNote: string;
-  popular?: boolean;
-  includes: string[];
-  photo: keyof typeof photos;
-};
-
-export const packages: Package[] = [
-  {
-    no: "01",
-    name: "Annapurna sunrise elopement",
-    place: "Annapurna Base Camp and Ghandruk",
-    guests: "2 to 10 guests",
-    months: "Mar to May, Oct to Nov",
-    price: "USD 4,500",
-    priceNote: "from, for two",
-    includes: ["Helicopter to base camp at dawn", "Lama or priest, flowers, attire", "Photographer and film", "Dinner in Ghandruk"],
-    photo: "pkgElopement",
-  },
-  {
-    no: "02",
-    name: "Gurung village wedding",
-    place: "Ghandruk or Barpak",
-    guests: "20 to 80 guests",
-    months: "Apr to May, Oct to Nov",
-    price: "USD 8,000",
-    priceNote: "from, for 20 guests",
-    popular: true,
-    includes: ["Homestay rooms for every guest", "Community-led ceremony and dances", "Wedding feast, decor, photo and film", "Transport from Pokhara or Kathmandu"],
-    photo: "pkgVillage",
-  },
-  {
-    no: "03",
-    name: "Everest view ceremony",
-    place: "Hotel Everest View and Namche",
-    guests: "2 to 10 guests",
-    months: "Mar to May, Oct to Nov",
-    price: "On request",
-    priceNote: "priced after scouting",
-    includes: ["Helicopter from Kathmandu", "Sherpa Buddhist blessing", "Vows at 3,880 m facing Everest", "A night in Namche"],
-    photo: "pkgEverest",
-  },
 ];
 
 export const packagesNote =

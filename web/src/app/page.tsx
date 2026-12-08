@@ -1,57 +1,15 @@
-import { Enquiry } from "@/components/Enquiry";
-import { Header } from "@/components/Header";
-import { Mark } from "@/components/Mark";
+import Link from "next/link";
+import { EnquirySection } from "@/components/EnquirySection";
+import { Arrow, Tick, two } from "@/components/Icons";
+import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
-import { RevealInit } from "@/components/RevealInit";
 import { SearchBar } from "@/components/SearchBar";
-import type { Photo as PhotoData } from "@/content/site";
-import {
-  brand,
-  closing,
-  compare,
-  faqs,
-  footer,
-  hero,
-  manifesto,
-  nav,
-  packages,
-  packagesNote,
-  photos,
-  placeBand,
-  pledges,
-  steps,
-  stories,
-  whyNepal,
-} from "@/content/site";
-
-function Arrow() {
-  return (
-    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" className="arrow">
-      <path d="M4 10h11M11 5.500 15.500 10 11 14.500" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Tick() {
-  return (
-    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" className="tick">
-      <circle cx="10" cy="10" r="10" fill="currentColor" />
-      <path d="M6 10.400l2.600 2.600L14 7.600" fill="none" stroke="var(--ink)" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-const two = (n: number) => String(n).padStart(2, "0");
+import { categories, featuredPackages, packages } from "@/content/packages";
+import { closing, compare, faqs, hero, manifesto, packagesNote, photos, placeBand, pledges, steps, whyNepal } from "@/content/site";
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Header />
-      <RevealInit />
-
       <main id="main">
         {/* First screen */}
         <section className="hero" id="top">
@@ -67,10 +25,10 @@ export default function Home() {
             <div className="hero-foot">
               <p className="hero-sub">{hero.sub}</p>
               <div className="hero-actions">
-                <a href={hero.primary.href} className="btn btn-primary">
+                <Link href={hero.primary.href} className="btn btn-primary">
                   {hero.primary.label}
                   <Arrow />
-                </a>
+                </Link>
                 <a href={hero.secondary.href} className="btn btn-ghost">
                   {hero.secondary.label}
                 </a>
@@ -114,14 +72,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The four ways, one full screen each */}
+        {/* The five ways, one full screen each */}
         <section className="ways" id="places" aria-labelledby="ways-title">
           <div className="container ways-head">
             <p className="eyebrow" data-reveal>
               Places
             </p>
             <h2 id="ways-title" className="display" data-reveal>
-              Four ways to marry <em>in Nepal</em>
+              Five ways to marry <em>in Nepal</em>
             </h2>
             <p className="lead" data-reveal>
               Each kind of place gives a different wedding. Start with the one that sounds like you.
@@ -129,32 +87,32 @@ export default function Home() {
           </div>
 
           <div className="chapters">
-            {stories.map((story, i) => (
-              <article key={story.id} id={story.id} className={`chapter${story.side === "right" ? " chapter-right" : ""}`}>
+            {categories.map((category, i) => (
+              <article key={category.id} id={`way-${category.id}`} className={`chapter${category.side === "right" ? " chapter-right" : ""}`}>
                 <div className="chapter-media media">
-                  <Photo photo={photos[story.photo]} sizes="100vw" />
+                  <Photo photo={photos[category.photo]} sizes="100vw" />
                 </div>
                 <div className="chapter-shade" aria-hidden="true" />
                 <div className="container chapter-inner">
                   <div className="chapter-text">
                     <p className="chapter-no">
                       {two(i + 1)}
-                      <span> / {two(stories.length)}</span>
+                      <span> / {two(categories.length)}</span>
                     </p>
-                    <p className="eyebrow eyebrow-light">{story.kicker}</p>
-                    <h3>{story.title}</h3>
-                    <p className="chapter-story">{story.story}</p>
+                    <p className="eyebrow eyebrow-light">{category.label}</p>
+                    <h3>{category.title}</h3>
+                    <p className="chapter-story">{category.story}</p>
                     <ul className="chapter-places" aria-label="Places">
-                      {story.places.map((place) => (
+                      {category.places.map((place) => (
                         <li key={place}>{place}</li>
                       ))}
                     </ul>
                     <div className="chapter-foot">
-                      <span>{story.party}</span>
-                      <a href="#packages" className="link link-light">
-                        See packages
+                      <span>{category.party}</span>
+                      <Link href={`/packages#${category.id}`} className="link link-light">
+                        See the packages
                         <Arrow />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -177,49 +135,22 @@ export default function Home() {
               </div>
               <p className="lead" data-reveal>
                 Each package is a whole wedding: the place, the ceremony, the team, the food, your guests’ rooms and every
-                transfer.
+                transfer. Open one to see it day by day.
               </p>
             </div>
 
             <div className="package-grid">
-              {packages.map((pkg, i) => (
-                <article key={pkg.no} className="package" data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
-                  <div className="package-media media">
-                    <Photo photo={photos[pkg.photo]} sizes="(min-width: 960px) 33vw, 100vw" showBrief={false} />
-                    <div className="package-shade" aria-hidden="true" />
-                    <div className="package-top">
-                      <span className="package-no">{pkg.no}</span>
-                      {pkg.popular ? <span className="tag">Most asked for</span> : null}
-                    </div>
-                    <div className="package-title">
-                      <p>{pkg.place}</p>
-                      <h3>{pkg.name}</h3>
-                    </div>
-                  </div>
-                  <div className="package-body">
-                    <div className="package-price">
-                      <strong>{pkg.price}</strong>
-                      <span>{pkg.priceNote}</span>
-                    </div>
-                    <p className="package-meta">
-                      {pkg.guests} · {pkg.months}
-                    </p>
-                    <ul className="package-list">
-                      {pkg.includes.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <a href="#enquire" className="link">
-                      Ask about this package
-                      <Arrow />
-                    </a>
-                  </div>
-                </article>
+              {featuredPackages.map((pkg, i) => (
+                <PackageCard key={pkg.slug} pkg={pkg} index={i} />
               ))}
             </div>
-            <p className="fine" data-reveal>
-              {packagesNote}
-            </p>
+            <div className="packages-foot" data-reveal>
+              <p className="fine">{packagesNote}</p>
+              <Link href="/packages" className="btn btn-dark">
+                See all {packages.length} packages
+                <Arrow />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -359,91 +290,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Enquiry */}
-        <section className="closing" id="enquire" aria-labelledby="closing-title">
-          <div className="closing-media media">
-            <Photo photo={photos.closing} sizes="100vw" showBrief={false} />
-          </div>
-          <div className="closing-shade" aria-hidden="true" />
-          <div className="container closing-grid">
-            <div className="closing-text" data-reveal>
-              <p className="eyebrow eyebrow-light">Start here</p>
-              <h2 id="closing-title" className="display">
-                Your wedding in the Himalaya starts with <em>one call</em>
-              </h2>
-              <p className="lead">{closing.body}</p>
-            </div>
-            <div data-reveal>
-              <Enquiry />
-            </div>
-          </div>
-        </section>
+        <EnquirySection
+          photo={photos.closing}
+          title={
+            <>
+              Your wedding in the Himalaya starts with <em>one call</em>
+            </>
+          }
+          body={closing.body}
+        />
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <a href="#top" className="logo" aria-label={`${brand.name}, back to top`}>
-                <Mark />
-                <span className="logo-word">{brand.name}</span>
-              </a>
-              <p>{footer.blurb}</p>
-            </div>
-            <nav aria-label="Footer">
-              <h3>Explore</h3>
-              <ul>
-                {nav.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href}>{item.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div>
-              <h3>Where we are</h3>
-              <p>{footer.offices}</p>
-              <a href="#enquire" className="link link-light">
-                Book a free video call
-                <Arrow />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="container">
-          <details className="credits">
-            <summary>Photo credits</summary>
-            <p>
-              Photographs are from Wikimedia Commons, used under the Creative Commons licence shown beside each one.
-              They have been cropped and resized, and stay under the same licence.
-            </p>
-            <ul>
-              {Object.values(photos).map((photo: PhotoData) =>
-                photo.credit ? (
-                  <li key={photo.credit.source}>
-                    <a href={photo.credit.source} target="_blank" rel="noopener noreferrer">
-                      {photo.brief}
-                    </a>{" "}
-                    by {photo.credit.author},{" "}
-                    <a href={photo.credit.licenseUrl} target="_blank" rel="noopener noreferrer">
-                      {photo.credit.license}
-                    </a>
-                  </li>
-                ) : null,
-              )}
-            </ul>
-          </details>
-        </div>
-        <p className="footer-word" aria-hidden="true">
-          {brand.name}
-        </p>
-        <div className="container footer-base">
-          <p>
-            © 2026 {brand.name}. {brand.descriptor}.
-          </p>
-          <p>Prices shown are indicative until your quote is issued.</p>
-        </div>
-      </footer>
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { brand, nav } from "@/content/site";
 import { Mark } from "./Mark";
@@ -25,15 +26,15 @@ export function Header() {
   return (
     <header className={`header${solid || open ? " is-solid" : ""}`}>
       <div className="container header-row">
-        <a href="#top" className="logo" aria-label={`${brand.name}, home`} onClick={() => setOpen(false)}>
+        <Link href="/" className="logo" aria-label={`${brand.name}, home`} onClick={() => setOpen(false)}>
           <Mark />
           <span className="logo-word">{brand.name}</span>
-        </a>
+        </Link>
         <nav className="nav" aria-label="Main">
           {nav.map((item) => (
-            <a key={item.href} href={item.href}>
+            <Link key={item.href} href={item.href}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="header-actions">
@@ -55,9 +56,9 @@ export function Header() {
       <div id="mobile-menu" className={`drawer${open ? " is-open" : ""}`} hidden={!open}>
         <nav className="container drawer-nav" aria-label="Mobile">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
-            </a>
+            </Link>
           ))}
           <a href="#enquire" className="btn btn-primary" onClick={() => setOpen(false)}>
             Book a free video call

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { search } from "@/content/site";
 
-export function Enquiry() {
+export function Enquiry({ packageName }: { packageName?: string }) {
   const [sent, setSent] = useState(false);
 
   return (
@@ -17,6 +17,12 @@ export function Enquiry() {
     >
       <h3>Start with a few details</h3>
       <div className="enquiry-grid">
+        {packageName ? (
+          <label className="span-2">
+            <span>Package</span>
+            <input name="package" type="text" defaultValue={packageName} readOnly />
+          </label>
+        ) : null}
         <label>
           <span>Your names</span>
           <input name="names" type="text" autoComplete="name" required />
