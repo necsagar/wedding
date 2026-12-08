@@ -23,7 +23,7 @@ for (const name of readdirSync(out)) {
   if (name.startsWith("icon")) cpSync(join(out, name), join(dest, name));
 }
 const note =
-  '<meta name="claude:search" content="Preview of a home page for a Nepal destination wedding company. It presents four kinds of wedding places, three packages with prices, how booking works, a comparison table, questions and an enquiry form. Dark blue, cream and marigold design with illustrated mountain scenes."/>';
+  '<meta name="claude:search" content="Preview of a home page for a Nepal destination wedding company. It presents four kinds of wedding places, three packages with prices, how booking works, a comparison table, questions and an enquiry form. Full-screen illustrated mountain scenes with large serif type in dark blue, cream and marigold."/>';
 html = html.replace("</title>", "</title>" + note);
 
 // The preview runs without the app's scripts, so it behaves the same wherever it is hosted.

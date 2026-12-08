@@ -7,7 +7,8 @@ export const brand = {
   meaning: "Lagan is the auspicious hour chosen for a wedding.",
 };
 
-export type SceneKind = "basecamp" | "village" | "stupa" | "courtyard" | "valley" | "ridge";
+export type SceneKind = "panorama" | "basecamp" | "village" | "stupa" | "courtyard" | "valley" | "ridge";
+export type SceneTone = "dawn" | "rose" | "gold" | "dusk" | "night" | "day";
 
 export type Photo = {
   /** Path under /public/photos once a licensed photo is in place. Null shows our own artwork. */
@@ -16,6 +17,11 @@ export type Photo = {
   /** What the final photograph must show. Shown on the artwork until the photo arrives. */
   brief: string;
   scene: SceneKind;
+  /** Light and direction for the artwork, so two slots never look the same. */
+  tone?: SceneTone;
+  flip?: boolean;
+  /** Part of the artwork to show in a tall slot: left edge and width, out of 1600. */
+  crop?: [number, number];
   credit?: string;
 };
 
@@ -24,13 +30,14 @@ export const photos = {
     src: null,
     alt: "First light on the Annapurna range above the stone roofs of Ghandruk",
     brief: "Ghandruk at first light, Annapurna South behind",
-    scene: "village",
+    scene: "panorama",
   },
   basecamp: {
     src: null,
     alt: "Annapurna Base Camp at sunrise, ringed by snow peaks",
     brief: "Annapurna Base Camp at sunrise",
     scene: "basecamp",
+    flip: true,
   },
   village: {
     src: null,
@@ -49,36 +56,47 @@ export const photos = {
     alt: "Carved windows and pagoda roofs in Patan Durbar Square at golden hour",
     brief: "Patan Durbar Square at golden hour",
     scene: "courtyard",
+    flip: true,
   },
   pkgElopement: {
     src: null,
     alt: "A helicopter landing among snow peaks at dawn",
     brief: "Helicopter at Annapurna Base Camp",
     scene: "basecamp",
+    tone: "rose",
+    crop: [140, 860],
   },
   pkgVillage: {
     src: null,
     alt: "A village courtyard prepared for a wedding feast",
     brief: "Village courtyard set for a wedding",
     scene: "village",
+    tone: "dusk",
+    flip: true,
+    crop: [780, 820],
   },
   pkgEverest: {
     src: null,
     alt: "Everest and Ama Dablam seen from the ridge above Namche",
     brief: "Everest from Hotel Everest View",
     scene: "ridge",
+    crop: [380, 860],
   },
   whyVillage: {
     src: null,
     alt: "The ridge between Barpak and Laprak with Buddha Himal behind",
     brief: "Pusudanda ridge, Gorkha",
-    scene: "ridge",
+    scene: "panorama",
+    tone: "gold",
+    flip: true,
   },
   whyEverest: {
     src: null,
     alt: "The summit ridge of Everest above the clouds",
     brief: "Everest summit ridge",
-    scene: "basecamp",
+    scene: "ridge",
+    tone: "rose",
+    flip: true,
   },
   closing: {
     src: null,
@@ -98,7 +116,8 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Destination weddings in Nepal",
-  title: "Marry in the Himalaya.",
+  titleLead: "Marry in the",
+  titleAccent: "Himalaya.",
   sub: "One price, one team, every guest looked after. From a sunrise vow at base camp to three days in a mountain village.",
   primary: { label: "Browse packages", href: "#packages" },
   secondary: { label: "See the four ways", href: "#places" },
@@ -109,6 +128,26 @@ export const search = {
   type: ["Any wedding", "Elopement for two", "Village wedding", "Heritage or lakeside wedding", "Indian wedding", "Vow ceremony"],
   month: ["Any month", "March", "April", "May", "September", "October", "November"],
   guests: ["Just us", "Up to 10", "10 to 40", "40 to 80", "80 or more"],
+};
+
+// Places named on the moving band under the first screen.
+export const placeBand = [
+  "Annapurna Base Camp",
+  "Ghandruk",
+  "Barpak",
+  "Namche",
+  "Lumbini",
+  "Patan",
+  "Lower Mustang",
+  "Bhaktapur",
+  "Khaptad",
+  "Ilam",
+];
+
+export const manifesto = {
+  eyebrow: "Nepal, without the guesswork",
+  lead: "You choose the place.",
+  rest: "We find the lama, charter the helicopter and house every guest. You know the cost on day one.",
 };
 
 export const pledges = [

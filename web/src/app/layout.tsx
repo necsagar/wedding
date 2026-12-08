@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { brand } from "@/content/site";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1E2A4A",
+  themeColor: "#0E1322",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

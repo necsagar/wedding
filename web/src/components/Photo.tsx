@@ -24,8 +24,8 @@ export function Photo({
   }
   return (
     <>
-      <Scene kind={photo.scene} label={photo.alt} />
-      {showBrief ? <span className="photo-brief">Photograph to come: {photo.brief}</span> : null}
+      <Scene kind={photo.scene} label={photo.alt} tone={photo.tone} flip={photo.flip} crop={photo.crop} />
+      {showBrief ? <span className="photo-brief">Illustration. Photograph to come: {photo.brief}</span> : null}
     </>
   );
 }
