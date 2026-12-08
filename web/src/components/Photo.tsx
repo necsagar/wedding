@@ -12,13 +12,26 @@ export function Photo({
   photo: PhotoData;
   sizes?: string;
   priority?: boolean;
+  /** Show the small credit (or, for artwork, the note about the photograph to come) on the picture. */
   showBrief?: boolean;
 }) {
   if (photo.src) {
     return (
       <>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="photo-img" />
-        {photo.credit ? <span className="photo-credit">{photo.credit}</span> : null}
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className="photo-img"
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
+        />
+        {showBrief && photo.credit ? (
+          <span className="photo-credit">
+            Photo: {photo.credit.author}, {photo.credit.license}
+          </span>
+        ) : null}
       </>
     );
   }

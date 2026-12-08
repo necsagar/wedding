@@ -22,8 +22,11 @@ html = html.replaceAll('"/_next/', '"./assets/').replaceAll('\\"/_next/', '\\"./
 for (const name of readdirSync(out)) {
   if (name.startsWith("icon")) cpSync(join(out, name), join(dest, name));
 }
+// Photographs sit beside the page, so their links become relative too. The credits file stays in the repository.
+cpSync(join(out, "photos"), join(dest, "photos"), { recursive: true, filter: (path) => !path.endsWith(".md") });
+html = html.replaceAll('"/photos/', '"./photos/').replaceAll('\\"/photos/', '\\"./photos/');
 const note =
-  '<meta name="claude:search" content="Preview of a home page for a Nepal destination wedding company. It presents four kinds of wedding places, three packages with prices, how booking works, a comparison table, questions and an enquiry form. Full-screen illustrated mountain scenes with large serif type in dark blue, cream and marigold."/>';
+  '<meta name="claude:search" content="Preview of a home page for a Nepal destination wedding company. It presents four kinds of wedding places, three packages with prices, how booking works, a comparison table, questions and an enquiry form. Full-screen photographs of Nepal with large serif type in dark blue, cream and marigold."/>';
 html = html.replace("</title>", "</title>" + note);
 
 // The preview runs without the app's scripts, so it behaves the same wherever it is hosted.

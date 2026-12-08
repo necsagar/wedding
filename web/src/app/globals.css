@@ -306,6 +306,11 @@ textarea {
   pointer-events: none;
 }
 
+/* A photograph needs far less grain than the artwork. */
+.media:has(.photo-img)::after {
+  opacity: 0.07;
+}
+
 .photo-brief,
 .photo-credit {
   position: absolute;
@@ -537,6 +542,7 @@ textarea {
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(8, 11, 24, 0.5) 0%, rgba(8, 11, 24, 0) 26%),
+    linear-gradient(90deg, rgba(8, 11, 24, 0.5) 0%, rgba(8, 11, 24, 0) 62%),
     linear-gradient(0deg, rgba(8, 11, 24, 0.9) 0%, rgba(8, 11, 24, 0.5) 34%, rgba(8, 11, 24, 0) 70%);
 }
 
@@ -925,7 +931,8 @@ select option {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.chapter .photo-brief {
+.chapter .photo-brief,
+.chapter .photo-credit {
   top: 16px;
   bottom: auto;
 }
@@ -945,12 +952,12 @@ select option {
     aspect-ratio: auto;
     bottom: 0;
     background:
-      linear-gradient(90deg, rgba(8, 11, 24, 0.86) 0%, rgba(8, 11, 24, 0.6) 34%, rgba(8, 11, 24, 0) 66%),
+      linear-gradient(90deg, rgba(8, 11, 24, 0.9) 0%, rgba(8, 11, 24, 0.74) 36%, rgba(8, 11, 24, 0) 74%),
       linear-gradient(0deg, rgba(8, 11, 24, 0.6) 0%, rgba(8, 11, 24, 0) 40%);
   }
   .chapter-right .chapter-shade {
     background:
-      linear-gradient(270deg, rgba(8, 11, 24, 0.86) 0%, rgba(8, 11, 24, 0.6) 34%, rgba(8, 11, 24, 0) 66%),
+      linear-gradient(270deg, rgba(8, 11, 24, 0.9) 0%, rgba(8, 11, 24, 0.74) 36%, rgba(8, 11, 24, 0) 74%),
       linear-gradient(0deg, rgba(8, 11, 24, 0.6) 0%, rgba(8, 11, 24, 0) 40%);
   }
   .chapter-inner {
@@ -964,12 +971,14 @@ select option {
   .chapter-right .chapter-text {
     margin-left: auto;
   }
-  .chapter .photo-brief {
+  .chapter .photo-brief,
+  .chapter .photo-credit {
     top: auto;
     bottom: 20px;
     right: 20px;
   }
-  .chapter-right .photo-brief {
+  .chapter-right .photo-brief,
+  .chapter-right .photo-credit {
     right: auto;
     left: 20px;
   }
@@ -1658,6 +1667,46 @@ select option {
 
 .footer .link {
   margin-top: 22px;
+}
+
+.credits {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.credits summary {
+  width: fit-content;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.credits p {
+  margin: 14px 0 12px;
+  max-width: 70ch;
+}
+
+.credits ul {
+  display: grid;
+  gap: 6px 32px;
+}
+
+.credits li + li {
+  margin-top: 0;
+}
+
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 860px) {
+  .credits ul {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .footer-word {

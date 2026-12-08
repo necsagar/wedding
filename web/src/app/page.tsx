@@ -4,6 +4,7 @@ import { Mark } from "@/components/Mark";
 import { Photo } from "@/components/Photo";
 import { RevealInit } from "@/components/RevealInit";
 import { SearchBar } from "@/components/SearchBar";
+import type { Photo as PhotoData } from "@/content/site";
 import {
   brand,
   closing,
@@ -129,7 +130,7 @@ export default function Home() {
 
           <div className="chapters">
             {stories.map((story, i) => (
-              <article key={story.id} id={story.id} className={`chapter${i % 2 ? " chapter-right" : ""}`}>
+              <article key={story.id} id={story.id} className={`chapter${story.side === "right" ? " chapter-right" : ""}`}>
                 <div className="chapter-media media">
                   <Photo photo={photos[story.photo]} sizes="100vw" />
                 </div>
@@ -408,6 +409,30 @@ export default function Home() {
               </a>
             </div>
           </div>
+        </div>
+        <div className="container">
+          <details className="credits">
+            <summary>Photo credits</summary>
+            <p>
+              Photographs are from Wikimedia Commons, used under the Creative Commons licence shown beside each one.
+              They have been cropped and resized, and stay under the same licence.
+            </p>
+            <ul>
+              {Object.values(photos).map((photo: PhotoData) =>
+                photo.credit ? (
+                  <li key={photo.credit.source}>
+                    <a href={photo.credit.source} target="_blank" rel="noopener noreferrer">
+                      {photo.brief}
+                    </a>{" "}
+                    by {photo.credit.author},{" "}
+                    <a href={photo.credit.licenseUrl} target="_blank" rel="noopener noreferrer">
+                      {photo.credit.license}
+                    </a>
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </details>
         </div>
         <p className="footer-word" aria-hidden="true">
           {brand.name}

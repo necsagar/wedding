@@ -10,99 +10,135 @@ export const brand = {
 export type SceneKind = "panorama" | "basecamp" | "village" | "stupa" | "courtyard" | "valley" | "ridge";
 export type SceneTone = "dawn" | "rose" | "gold" | "dusk" | "night" | "day";
 
+export type Credit = {
+  author: string;
+  license: string;
+  licenseUrl: string;
+  /** The photograph's page on Wikimedia Commons. */
+  source: string;
+};
+
 export type Photo = {
   /** Path under /public/photos once a licensed photo is in place. Null shows our own artwork. */
   src: string | null;
   alt: string;
-  /** What the final photograph must show. Shown on the artwork until the photo arrives. */
+  /** What the photograph shows, in a few words. Used in the credits list. */
   brief: string;
+  /** Our own artwork, shown only while src is null. */
   scene: SceneKind;
-  /** Light and direction for the artwork, so two slots never look the same. */
   tone?: SceneTone;
   flip?: boolean;
-  /** Part of the artwork to show in a tall slot: left edge and width, out of 1600. */
   crop?: [number, number];
-  credit?: string;
+  /** Which part of the photograph to keep in view when the frame crops it, as a CSS object-position. */
+  focus?: string;
+  credit?: Credit;
 };
 
+const commons = "https://commons.wikimedia.org/wiki/File:";
+const bySa = (version: "2.5" | "3.0" | "4.0") => ({
+  license: `CC BY-SA ${version}`,
+  licenseUrl: `https://creativecommons.org/licenses/by-sa/${version}/`,
+});
+
+// Every photograph is from Wikimedia Commons under a Creative Commons licence that allows commercial use
+// with credit. The same list, with file names, is kept in public/photos/CREDITS.md.
 export const photos = {
   hero: {
-    src: null,
-    alt: "First light on the Annapurna range above the stone roofs of Ghandruk",
-    brief: "Ghandruk at first light, Annapurna South behind",
+    src: "/photos/annapurna-base-camp-night.jpg",
+    alt: "Annapurna Base Camp at night: lodge lights below Machhapuchhre under a sky full of stars",
+    brief: "Annapurna Base Camp at night",
     scene: "panorama",
+    focus: "55% 40%",
+    credit: { author: "Mithunkunwar9", ...bySa("4.0"), source: commons + "ABC_night.jpg" },
   },
   basecamp: {
-    src: null,
-    alt: "Annapurna Base Camp at sunrise, ringed by snow peaks",
-    brief: "Annapurna Base Camp at sunrise",
+    src: "/photos/annapurna-base-camp-snow.jpg",
+    alt: "Annapurna Base Camp under snow, with the south face of Annapurna behind the lodges",
+    brief: "Annapurna Base Camp under snow",
     scene: "basecamp",
     flip: true,
+    focus: "60% 40%",
+    credit: { author: "Samdesherpa", ...bySa("4.0"), source: commons + "Annapurna_Base_Camp_with_snow.jpg" },
   },
   village: {
-    src: null,
-    alt: "Stone houses of a Gurung village with Manaslu on the horizon",
-    brief: "Barpak or Ghandruk, stone houses and peaks",
+    src: "/photos/ghandruk-stone-roofs.jpg",
+    alt: "The slate roofs and stone houses of Ghandruk on a hillside",
+    brief: "Stone houses of Ghandruk",
     scene: "village",
+    focus: "40% 70%",
+    credit: { author: "Gerd Eichmann", ...bySa("4.0"), source: commons + "Ghandruk-234-Ortsbild-2013-gje.jpg" },
   },
   religious: {
-    src: null,
-    alt: "Butter lamps and prayer flags at a stupa at dusk",
-    brief: "Lumbini or Boudhanath, butter lamps at dusk",
+    src: "/photos/lumbini-maya-devi-temple.jpg",
+    alt: "The Maya Devi Temple in Lumbini, the birthplace of the Buddha",
+    brief: "Maya Devi Temple, Lumbini",
     scene: "stupa",
+    focus: "30% 60%",
+    credit: { author: "Ricky Partel", ...bySa("4.0"), source: commons + "1_Lumbini,_Maya_Devi_Temple.jpg" },
   },
   heritage: {
-    src: null,
-    alt: "Carved windows and pagoda roofs in Patan Durbar Square at golden hour",
-    brief: "Patan Durbar Square at golden hour",
+    src: "/photos/patan-durbar-square.jpg",
+    alt: "Stone and brick temples with tiered roofs in Patan Durbar Square",
+    brief: "Patan Durbar Square",
     scene: "courtyard",
     flip: true,
+    focus: "70% 55%",
+    credit: { author: "Goutam1962", ...bySa("4.0"), source: commons + "Durbar_Square_Patan_Kathmandu_21.jpg" },
   },
   pkgElopement: {
-    src: null,
-    alt: "A helicopter landing among snow peaks at dawn",
-    brief: "Helicopter at Annapurna Base Camp",
+    src: "/photos/annapurna-alpenglow.jpg",
+    alt: "First light turning the clouds orange over the peaks at Annapurna Base Camp",
+    brief: "First light at Annapurna Base Camp",
     scene: "basecamp",
     tone: "rose",
     crop: [140, 860],
+    focus: "35% 50%",
+    credit: { author: "Bijaya2043", ...bySa("3.0"), source: commons + "Annapurna_Base_Camp_(1).JPG" },
   },
   pkgVillage: {
-    src: null,
-    alt: "A village courtyard prepared for a wedding feast",
-    brief: "Village courtyard set for a wedding",
+    src: "/photos/ghandruk-morning.jpg",
+    alt: "Morning in Ghandruk: a stone lodge with Annapurna South behind",
+    brief: "Morning in Ghandruk",
     scene: "village",
     tone: "dusk",
     flip: true,
     crop: [780, 820],
+    credit: { author: "Utsab Raj Giri", ...bySa("4.0"), source: commons + "Morning_Ghandruk.jpg" },
   },
   pkgEverest: {
-    src: null,
-    alt: "Everest and Ama Dablam seen from the ridge above Namche",
-    brief: "Everest from Hotel Everest View",
+    src: "/photos/everest-from-kala-patthar.jpg",
+    alt: "Mount Everest seen from Kala Patthar",
+    brief: "Everest from Kala Patthar",
     scene: "ridge",
     crop: [380, 860],
+    focus: "50% 20%",
+    credit: { author: "Pavel Novak", ...bySa("2.5"), source: commons + "Everest_kalapatthar.jpg" },
   },
   whyVillage: {
-    src: null,
-    alt: "The ridge between Barpak and Laprak with Buddha Himal behind",
-    brief: "Pusudanda ridge, Gorkha",
+    src: "/photos/barpak-from-above.jpg",
+    alt: "Barpak village in Gorkha seen from above, with slate roofs among terraced fields",
+    brief: "Barpak village, Gorkha",
     scene: "panorama",
     tone: "gold",
     flip: true,
+    credit: { author: "Krish Dulal", ...bySa("3.0"), source: commons + "Barpak_02.jpg" },
   },
   whyEverest: {
-    src: null,
-    alt: "The summit ridge of Everest above the clouds",
-    brief: "Everest summit ridge",
+    src: "/photos/everest-from-gokyo-ri.jpg",
+    alt: "Mount Everest seen from Gokyo Ri",
+    brief: "Everest from Gokyo Ri",
     scene: "ridge",
     tone: "rose",
     flip: true,
+    focus: "50% 30%",
+    credit: { author: "Rdevany", ...bySa("3.0"), source: commons + "Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg" },
   },
   closing: {
-    src: null,
-    alt: "A high meadow under snow peaks in the last light",
-    brief: "Khaptad meadows at dusk",
+    src: "/photos/khaptad-stream.jpg",
+    alt: "A stream crossing the green meadows of Khaptad National Park, with clouds reflected in the water",
+    brief: "Khaptad National Park",
     scene: "valley",
+    credit: { author: "Anil Bhatta", ...bySa("4.0"), source: commons + "Khaptad,_Khaptad_National_Park,_Nepal.jpg" },
   },
 } satisfies Record<string, Photo>;
 
@@ -166,6 +202,8 @@ export type Story = {
   places: string[];
   party: string;
   photo: keyof typeof photos;
+  /** Side of the screen the words sit on, chosen so they do not cover the subject of the photograph. */
+  side: "left" | "right";
 };
 
 export const stories: Story[] = [
@@ -179,6 +217,7 @@ export const stories: Story[] = [
     places: ["Annapurna Base Camp", "Everest view, Namche", "Langtang, Kyanjin Gompa", "Tilicho Lake"],
     party: "For 2 to 10 people",
     photo: "basecamp",
+    side: "left",
   },
   {
     id: "bed-of-mountains",
@@ -190,6 +229,7 @@ export const stories: Story[] = [
     places: ["Ghandruk", "Barpak and Laprak", "Lower Mustang", "Ghalegaun", "Ilam tea hills"],
     party: "For 20 to 80 guests",
     photo: "village",
+    side: "right",
   },
   {
     id: "religious",
@@ -201,6 +241,7 @@ export const stories: Story[] = [
     places: ["Lumbini", "Janakpur", "Kathmandu's monasteries", "Muktinath"],
     party: "For the couple and a few guests",
     photo: "religious",
+    side: "right",
   },
   {
     id: "heritage",
@@ -212,6 +253,7 @@ export const stories: Story[] = [
     places: ["Patan", "Bhaktapur", "Kathmandu Durbar Square", "Bandipur"],
     party: "For the couple and a few guests",
     photo: "heritage",
+    side: "left",
   },
 ];
 
